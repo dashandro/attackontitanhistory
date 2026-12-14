@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#171a19">
+<title>ATTACK ON TITAN — Хроника мира</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+:root{--bg:#171a19;--panel:#202523;--panel2:#282d2a;--ink:#eee9dc;--muted:#a9aa9e;--red:#a84b3f;--gold:#c5a36b;--line:#454a43;--green:#798879}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:Manrope,Arial,sans-serif;line-height:1.65}a{color:inherit;text-decoration:none}.wrap{width:min(1120px,91%);margin:auto}
+header{min-height:92vh;position:relative;display:flex;align-items:center;overflow:hidden;background:linear-gradient(90deg,rgba(18,21,20,.96),rgba(18,21,20,.72)),radial-gradient(ellipse at 75% 40%,#5b5140 0%,#252a27 36%,#171a19 75%)}
+header:after{content:"";position:absolute;right:-8%;bottom:-24%;width:58vw;height:58vw;border:1px solid #77705e;border-radius:50%;box-shadow:0 0 0 35px #ffffff05,0 0 0 90px #ffffff03}
+.hero{position:relative;z-index:1;padding:90px 0;max-width:760px}.eyebrow{letter-spacing:.28em;text-transform:uppercase;color:var(--gold);font-size:.72rem;font-weight:800}.hero h1{font:700 clamp(3.2rem,9vw,7.8rem)/.88 'Cormorant Garamond',serif;letter-spacing:-.04em;margin:24px 0}.hero h1 span{color:var(--red)}.hero p{max-width:610px;color:#c7c7bc;font-size:1.04rem}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}.btn{display:inline-block;padding:12px 19px;border:1px solid var(--gold);color:var(--ink);font-size:.8rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;transition:.2s}.btn.primary{background:var(--red);border-color:var(--red)}.btn:hover{transform:translateY(-3px);filter:brightness(1.15)}
+nav{position:sticky;top:0;z-index:10;background:#171a19ed;backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}nav .wrap{display:flex;align-items:center;gap:25px;overflow-x:auto;white-space:nowrap;padding:15px 0}nav a{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}nav a:hover{color:var(--gold)}
+section{padding:90px 0;border-bottom:1px solid #ffffff0d}.section-top{display:flex;align-items:end;justify-content:space-between;gap:25px;margin-bottom:36px}.kicker{color:var(--red);font-size:.72rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase}.section-top h2{font:600 clamp(2.4rem,5vw,4rem)/1 'Cormorant Garamond',serif;margin:8px 0 0}.section-top p{max-width:420px;color:var(--muted);font-size:.9rem;margin:0}
+.notice{border-left:3px solid var(--red);background:#a84b3f14;padding:15px 18px;color:#d4cfc1;font-size:.85rem;margin-bottom:34px}
+.timeline{position:relative;margin-left:10px}.timeline:before{content:"";position:absolute;left:8px;top:8px;bottom:8px;width:1px;background:var(--line)}.event{position:relative;padding:0 0 34px 42px}.event:before{content:"";position:absolute;left:2px;top:7px;width:13px;height:13px;border-radius:50%;background:var(--red);border:2px solid var(--bg);box-shadow:0 0 0 1px var(--red)}.event .date{font-size:.72rem;color:var(--gold);font-weight:800;letter-spacing:.13em;text-transform:uppercase}.event h3{font:600 1.65rem 'Cormorant Garamond',serif;margin:4px 0}.event p{color:#b9bbb0;margin:0;max-width:780px;font-size:.91rem}.tag{display:inline-block;margin-top:10px;padding:4px 8px;background:#ffffff0b;color:#c8b99c;font-size:.65rem;letter-spacing:.1em;text-transform:uppercase}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:25px}.filter{border:1px solid var(--line);background:transparent;color:var(--muted);padding:8px 13px;font:700 .72rem Manrope;cursor:pointer}.filter.active,.filter:hover{background:var(--red);border-color:var(--red);color:white}
+.people{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.person{background:var(--panel);border:1px solid #ffffff0c;padding:23px;min-height:205px;transition:.2s}.person:hover{transform:translateY(-4px);border-color:#a84b3f88}.person .role{font-size:.65rem;letter-spacing:.14em;color:var(--gold);text-transform:uppercase}.person h3{font:600 1.65rem 'Cormorant Garamond',serif;margin:8px 0}.person p{font-size:.82rem;color:#b8bbb1;margin:0}.person[hidden]{display:none}
+.world-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.world-card{background:var(--panel);padding:24px;border-top:2px solid var(--gold)}.world-card .num{font:600 2.5rem 'Cormorant Garamond',serif;color:var(--red)}.world-card h3{font:600 1.5rem 'Cormorant Garamond',serif;margin:4px 0}.world-card p{color:var(--muted);font-size:.84rem;margin:0}
+.quiz{background:linear-gradient(135deg,#252c28,#1c211f);border:1px solid #62685b;padding:clamp(22px,5vw,44px);max-width:760px}.progress{height:3px;background:#ffffff1a;margin:18px 0 28px}.progress span{display:block;height:100%;width:0;background:var(--red);transition:.3s}.quiz h3{font:600 2rem 'Cormorant Garamond',serif;margin:0 0 18px}.answers{display:grid;gap:9px}.answer{padding:13px 15px;text-align:left;background:#ffffff08;border:1px solid var(--line);color:var(--ink);font:500 .85rem Manrope;cursor:pointer}.answer:hover{border-color:var(--gold);background:#c5a36b12}.answer:disabled{opacity:.55;cursor:default}.quiz-result{display:none;margin-top:20px;padding:18px;background:#a84b3f18;border-left:3px solid var(--red)}.quiz-result strong{color:var(--gold)}
+footer{padding:38px 0;color:var(--muted);font-size:.75rem}footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+.story-copy{color:var(--muted);font-size:.9rem;margin:0 0 22px;max-width:620px}.story-quiz{max-width:820px}.story-quiz .answers{margin-top:18px}.story-quiz .answer{line-height:1.5}.story-quiz .quiz-result h3{margin:8px 0}.story-quiz .quiz-result p{color:#c6c5ba}.story-quiz .role-stamp{display:inline-block;padding:6px 10px;border:1px solid var(--gold);color:var(--gold);font-size:.68rem;letter-spacing:.13em;text-transform:uppercase;margin:8px 0 14px}.titan-card{border-top-color:var(--red)}.titan-card p+p{margin-top:12px}.titan-card b{color:#d7c49f}.titan-note{margin-top:22px}
+@media(max-width:760px){.section-top{display:block}.section-top p{margin-top:15px}.people,.world-grid{grid-template-columns:1fr 1fr}.hero{padding:70px 0}.people .person{min-height:0}}
+@media(max-width:480px){.people,.world-grid{grid-template-columns:1fr}section{padding:65px 0}header{min-height:82vh}}
+</style>
+</head>
+<body>
+<header id="top">
+  <div class="wrap"><div class="hero">
+    <div class="eyebrow">История · память · свобода</div>
+    <h1>ATTACK<br><span>ON TITAN</span></h1>
+    <p>Хроника мира, в котором стены должны были защищать человечество, но скрывали правду о его прошлом. От рождения силы титанов до последнего шага Гула Земли.</p>
+    <div class="actions"><a class="btn primary" href="#timeline">Изучить историю</a><a class="btn" href="#cadet">Стать кадетом</a></div>
+  </div></div>
+</header>
+<nav><div class="wrap"><a href="#timeline">Хронология</a><a href="#people">Личности</a><a href="#titans">Девять титанов</a><a href="#world">Устройство мира</a><a href="#cadet">Твоя история</a></div></nav>
+<main>
+<section id="timeline"><div class="wrap">
+  <div class="section-top"><div><div class="kicker">01 / Хронология</div><h2>История мира</h2></div><p>Ключевые события, которые привели мир от древней легенды об Имир к катастрофе Гула Земли. События раскрываются в хронологическом порядке.</p></div>
+  <div class="notice"><strong>Осторожно, спойлеры!</strong> Здесь раскрываются важнейшие повороты сюжета, включая финал аниме.</div>
+  <div class="timeline">
+    <article class="event"><div class="date">Около 2000 лет до основных событий</div><h3>Имир Фриц получает силу титанов</h3><p>Рабыня Имир убегает от преследователей и оказывается в древнем дереве. Там она вступает в контакт с загадочным источником жизни и получает силу превращаться в титана. Король Фриц использует её силу для расширения своей власти.</p><span class="tag">Начало эпохи титанов</span></article>
+    <article class="event"><div class="date">Древняя эпоха</div><h3>Смерть Имир и разделение силы</h3><p>После смерти Имир король заставляет дочерей — Марию, Розу и Шину — съесть тело матери, чтобы сила не исчезла. Со временем она разделяется на Девять титанов. Потомки Имир становятся подданными Имир, а их история оказывается связана с волей королевской семьи.</p><span class="tag">Девять титанов</span></article>
+    <article class="event"><div class="date">Столетия спустя</div><h3>Империя Элдия и Великая война титанов</h3><p>Элдийская империя использует титанов для завоеваний. Позднее между элдийскими домами начинается борьба за власть. Марлия постепенно усиливается, а конфликт приводит к падению прежнего порядка.</p><span class="tag">Элдия · Марлия</span></article>
+    <article class="event"><div class="date">Около 100 лет до падения стены Мария</div><h3>Король Карл Фриц уводит часть элдийцев на остров Парадиз</h3><p>145-й король Карл Фриц отказывается от войны и переселяется на остров Парадиз. С помощью силы Основателя он создаёт три стены из титанов-колоссов и стирает память большинства жителей острова. За стенами люди верят, что человечество почти полностью уничтожено.</p><span class="tag">Стены Мария, Роза и Сина</span></article>
+    <article class="event"><div class="date">845 год</div><h3>Падение стены Мария</h3><p>Колоссальный титан пробивает внешнюю стену, а Бронированный разрушает ворота района Шиганшина. Титаны проникают внутрь. Эрен Йегер видит гибель матери Карлы и клянётся уничтожить всех титанов.</p><span class="tag">Начало основной истории</span></article>
+    <article class="event"><div class="date">845 год</div><h3>Эрен наследует две силы</h3><p>Гриша Йегер передаёт Эрену силу Атакующего титана и Основателя. Эрен пока не знает ни истинной природы своих способностей, ни масштаба истории, в которую оказался втянут.</p><span class="tag">Атакующий · Основатель</span></article>
+    <article class="event"><div class="date">847–850 годы</div><h3>Кадетский корпус и битва за Трост</h3><p>Эрен, Микаса, Армин и их товарищи проходят обучение. В 850 году Колоссальный титан снова появляется у стены Роза. Во время битвы за Трост Эрен впервые превращается в титана и помогает людям закрыть пролом.</p><span class="tag">104-й кадетский корпус</span></article>
+    <article class="event"><div class="date">850 год</div><h3>Женская особь и тайна разведкорпуса</h3><p>Разведкорпус отправляется за стены. В ходе экспедиции выясняется, что разумные титаны могут быть людьми. Энни Леонхарт оказывается Женской особью и скрывается в кристаллической оболочке.</p><span class="tag">Разоблачение</span></article>
+    <article class="event"><div class="date">850 год</div><h3>Битва титанов и раскрытие предательства</h3><p>Райнер Браун и Бертольт Гувер раскрывают, что они Бронированный и Колоссальный титаны. Они пытаются похитить Эрена, а история постепенно переносит внимание с выживания за стенами на политические тайны острова.</p><span class="tag">Бронированный · Колоссальный</span></article>
+    <article class="event"><div class="date">850 год</div><h3>Переворот и возвращение Шиганшины</h3><p>Разведкорпус раскрывает заговор внутри королевской власти и помогает установить новую власть. Позже бойцы возвращаются в Шиганшину, чтобы добраться до подвала семьи Йегер. Армин получает силу Колоссального титана.</p><span class="tag">Подвал Йегеров</span></article>
+    <article class="event"><div class="date">После битвы за Шиганшину</div><h3>Правда за морем</h3><p>В подвале обнаруживаются фотографии и записи Гриши. Герои узнают, что за морем существует целый мир, а жители Парадиза — элдийцы, которых Марлия считает угрозой. Титаны — не отдельный вид чудовищ, а люди, превращённые в них.</p><span class="tag">Мир за стенами</span></article>
+    <article class="event"><div class="date">854 год</div><h3>Эрен отправляется в Марлию</h3><p>Спустя несколько лет Эрен оказывается в Марлии. Он встречается с Райнером и начинает действовать самостоятельно. Нападение на Либерио приводит к масштабному столкновению и захвату силы Молотоборца.</p><span class="tag">Либерио</span></article>
+    <article class="event"><div class="date">854 год</div><h3>Раскол и путь к Гулу Земли</h3><p>Эрен вступает в контакт с Зиком, носителем королевской крови. После событий в Шиганшине он достигает измерения Путей и встречается с Имир. Эрен убеждает её освободиться от многовекового подчинения королевской воле.</p><span class="tag">Пути · Имир</span></article>
+    <article class="event"><div class="date">854 год</div><h3>Начало Гула Земли</h3><p>Сила Основателя пробуждает титанов, скрытых в стенах. Они начинают движение за пределы острова, уничтожая всё на своём пути. Эрен заявляет, что намерен стереть внешний мир, чтобы защитить Парадиз и своих близких.</p><span class="tag">Гул Земли</span></article>
+    <article class="event"><div class="date">Финал</div><h3>Последняя битва и конец силы титанов</h3><p>Бывшие товарищи Эрена объединяются, чтобы остановить его. Микаса принимает трагическое решение, которое помогает освободить Имир от её привязанности к королю Фрицу. Сила титанов исчезает, а мир остаётся перед вопросом: возможно ли разорвать круг ненависти?</p><span class="tag">Свобода · память · выбор</span></article>
+  </div>
+</div></section>
+<section id="people"><div class="wrap">
+  <div class="section-top"><div><div class="kicker">02 / Персонажи</div><h2>Личности и судьбы</h2></div><p>Люди, чьи решения меняли ход истории. Выберите категорию, чтобы отфильтровать карточки. Хистория — именно так пишется её имя.</p></div>
+  <div class="filters"><button class="filter active" data-filter="all">Все</button><button class="filter" data-filter="paradis">Парадиз</button><button class="filter" data-filter="marley">Марлия</button><button class="filter" data-filter="history">История</button></div>
+  <div class="people">
+    <article class="person" data-group="paradis"><div class="role">Главный герой · Основатель</div><h3>Эрен Йегер</h3><p>От мальчика, мечтавшего увидеть мир за стенами, до человека, запустившего Гул Земли. Его стремление к свободе постепенно превращается в разрушительную одержимость.</p></article>
+    <article class="person" data-group="paradis"><div class="role">Разведкорпус</div><h3>Микаса Аккерман</h3><p>Ближайший человек для Эрена. Её сила, преданность и любовь сталкиваются с необходимостью сделать невозможный выбор.</p></article>
+    <article class="person" data-group="paradis"><div class="role">Стратег · Колоссальный</div><h3>Армин Арлерт</h3><p>Мечтатель и аналитик, который верит, что понимание мира может оказаться сильнее оружия. Наследует Колоссального титана.</p></article>
+    <article class="person" data-group="paradis"><div class="role">Капитан разведкорпуса</div><h3>Леви Аккерман</h3><p>Один из сильнейших бойцов человечества. Дисциплина, холодная решимость и верность погибшим товарищам определяют его путь.</p></article>
+    <article class="person" data-group="paradis"><div class="role">Командующая разведкорпусом</div><h3>Ханджи Зоэ</h3><p>Учёная и командир, чьё любопытство к титанам постепенно превращается в ответственность за судьбу человечества.</p></article>
+    <article class="person" data-group="paradis"><div class="role">Королевская семья · Основатель</div><h3>Хистория Рейсс</h3><p>Наследница королевской крови, которая отказывается повторять навязанный ей сценарий и становится важной фигурой перемен на острове.</p></article>
+    <article class="person" data-group="marley"><div class="role">Воин Марлии · Бронированный</div><h3>Райнер Браун</h3><p>Солдат, разрывающийся между долгом, навязанной ролью и чувством вины. Его история показывает цену жизни по чужим ожиданиям.</p></article>
+    <article class="person" data-group="marley"><div class="role">Воин Марлии · Женская особь</div><h3>Энни Леонхарт</h3><p>Замкнутая и расчётливая воительница. За внешней холодностью скрываются усталость, одиночество и желание вернуться домой.</p></article>
+    <article class="person" data-group="marley"><div class="role">Воин Марлии · Звероподобный</div><h3>Зик Йегер</h3><p>Сын Гриши и старший брат Эрена. Его план избавить мир от страданий подданных Имир приводит к конфликту с братом.</p></article>
+    <article class="person" data-group="marley"><div class="role">Воин Марлии · Челюстной</div><h3>Габи Браун</h3><p>Юная воительница, воспитанная в ненависти к жителям Парадиза. Её путь — болезненное переосмысление собственных убеждений.</p></article>
+    <article class="person" data-group="history"><div class="role">Первая обладательница силы</div><h3>Имир Фриц</h3><p>Девушка, чья жизнь стала началом силы титанов. Даже после смерти она веками продолжала создавать тела титанов в измерении Путей.</p></article>
+    <article class="person" data-group="history"><div class="role">145-й король Элдии</div><h3>Карл Фриц</h3><p>Король, переселивший часть элдийцев на Парадиз и построивший стены. Его идеология отказа от войны определила жизнь нескольких поколений.</p></article>
+  </div>
+</div></section>
+<section id="titans"><div class="wrap">
+  <div class="section-top"><div><div class="kicker">03 / Наследие Имир</div><h2>Девять титанов</h2></div><p>Девять особых сил, на которые разделилась сила Имир Фриц. У каждой — собственные способности, ограничения и история наследования.</p></div>
+  <div class="notice"><strong>Спойлеры:</strong> ниже указаны известные носители сил, включая события последних сезонов.</div>
+  <div class="world-grid titan-grid">
+    <article class="world-card titan-card"><div class="num">01</div><h3>Титан-Прародитель</h3><p><b>Способности:</b> управление титанами, изменение тел и воспоминаний подданных Имир, связь через Пути. Полная сила раскрывается при контакте с королевской кровью.</p><p><b>Известные носители:</b> Имир Фриц, королевская династия Фриц/Рейсс, Ури Рейсс, Фрида Рейсс, Гриша Йегер, Эрен Йегер.</p></article>
+    <article class="world-card titan-card"><div class="num">02</div><h3>Атакующий титан</h3><p><b>Способности:</b> высокая боевая выносливость и стремление к свободе; может получать воспоминания будущих наследников через Пути.</p><p><b>Известные носители:</b> Эрен Крюгер, Гриша Йегер, Эрен Йегер.</p></article>
+    <article class="world-card titan-card"><div class="num">03</div><h3>Колоссальный титан</h3><p><b>Способности:</b> огромный размер, испарение пара и мощный взрыв при превращении; способен контролировать выделение тепла и пара.</p><p><b>Известные носители:</b> Бертольд Гувер, Армин Арлерт.</p></article>
+    <article class="world-card titan-card"><div class="num">04</div><h3>Бронированный титан</h3><p><b>Способности:</b> тело покрыто прочной бронёй, защищающей от большинства обычных атак. Броню можно частично сбрасывать ради скорости.</p><p><b>Известный носитель:</b> Райнер Браун.</p></article>
+    <article class="world-card titan-card"><div class="num">05</div><h3>Женская особь</h3><p><b>Способности:</b> высокая универсальность, скорость и выносливость; кристаллизация отдельных участков тела и способность привлекать обычных титанов криком.</p><p><b>Известный носитель:</b> Энни Леонхарт.</p></article>
+    <article class="world-card titan-card"><div class="num">06</div><h3>Звероподобный титан</h3><p><b>Способности:</b> звериные черты, меняющиеся в зависимости от наследника. У Зика — метание предметов на огромные расстояния и особая власть над титанами, превращёнными его спинномозговой жидкостью.</p><p><b>Известные носители:</b> Том Ксавер, Зик Йегер.</p></article>
+    <article class="world-card titan-card"><div class="num">07</div><h3>Челюстной титан</h3><p><b>Способности:</b> небольшие размеры, невероятная скорость и мощные челюсти с когтями, способные раскалывать твёрдые материалы, включая кристалл.</p><p><b>Известные носители:</b> Марсель Галлиард, Имир, Порко Галлиард, Фалько Грайс.</p></article>
+    <article class="world-card titan-card"><div class="num">08</div><h3>Титан-Повозка</h3><p><b>Способности:</b> исключительная выносливость и способность долго сохранять форму титана. Используется для перевозки снаряжения и установки вооружения на спине.</p><p><b>Известный носитель:</b> Пик Фингер.</p></article>
+    <article class="world-card titan-card"><div class="num">09</div><h3>Титан-Молотобоец</h3><p><b>Способности:</b> создание оружия и конструкций из твёрдой оболочки; может управляться на расстоянии от тела носителя, соединённого с ним органической нитью.</p><p><b>Известные носители:</b> представители семьи Тайбур, в частности Лара Тайбур; позднее — Эрен Йегер.</p></article>
+  </div>
+  <div class="notice titan-note"><strong>А ещё существуют обычные титаны.</strong> Чистые титаны — люди-подданные Имир, превращённые в титанов. Аномальные титаны ведут себя непредсказуемо и могут двигаться или выбирать цели необычным образом. Они не входят в число Девяти.</div>
+</div></section>
+<section id="world"><div class="wrap">
+  <div class="section-top"><div><div class="kicker">04 / Устройство мира</div><h2>Что скрывали стены?</h2></div><p>Несколько понятий, без которых сложно понять политическую и историческую основу сюжета.</p></div>
+  <div class="world-grid">
+    <article class="world-card"><div class="num">01</div><h3>Остров Парадиз</h3><p>Остров, где живут элдийцы внутри трёх стен. Долгое время его жители не знают о существовании внешнего мира.</p></article>
+    <article class="world-card"><div class="num">02</div><h3>Марлия</h3><p>Государство за морем, использующее силу титанов в войнах и подвергающее элдийцев дискриминации и контролю.</p></article>
+    <article class="world-card"><div class="num">03</div><h3>Подданные Имир</h3><p>Люди, связанные с Имир Фриц. Только они могут превращаться в титанов и взаимодействовать с силой Основателя.</p></article>
+    <article class="world-card"><div class="num">04</div><h3>Девять титанов</h3><p>Девять наследуемых сил, возникших после разделения силы Имир. Каждая обладает собственными способностями.</p></article>
+    <article class="world-card"><div class="num">05</div><h3>Пути</h3><p>Мистическое измерение, связывающее всех подданных Имир. Через него передаются воспоминания и действует сила Основателя.</p></article>
+    <article class="world-card"><div class="num">06</div><h3>Аккерманы</h3><p>Особый род, представители которого обладают выдающимися боевыми способностями и иначе связаны с силой титанов.</p></article>
+  </div>
+</div></section>
+<section id="cadet"><div class="wrap">
+  <div class="section-top"><div><div class="kicker">05 / Интерактивная история</div><h2>Твоя судьба в этом мире</h2></div><p>Сначала случайным образом получи роль — от жителя Марлии до йегериста. Затем принимай решения, от которых зависит, переживёшь ли ты события истории и что будешь делать дальше.</p></div>
+  <div class="quiz story-quiz">
+    <div class="eyebrow" id="story-eyebrow">Судьба ещё не определена</div>
+    <div class="progress"><span id="progress"></span></div>
+    <div id="quiz-content">
+      <h3 id="question">Кем ты окажешься в мире «Атаки титанов»?</h3>
+      <p class="story-copy" id="story-copy">Нажми на кнопку — и случай решит, где ты родился(ась), кому служишь и в какой части этой истории окажешься.</p>
+      <div class="answers" id="answers"><button class="btn primary" id="start-story" type="button">Узнать свою роль</button></div>
+    </div>
+    <div class="quiz-result" id="result"></div>
+  </div>
+</div></section>
+</main>
+<footer><div class="wrap"><span>ATTACK ON TITAN · FAN-MADE EDUCATIONAL PROJECT</span><span>Сайт создан для учебного проекта. Все персонажи и мир принадлежат создателям оригинального произведения.</span></div></footer>
+<script>
+const filters=document.querySelectorAll('.filter');
+filters.forEach(btn=>btn.addEventListener('click',()=>{filters.forEach(b=>b.classList.remove('active'));btn.classList.add('active');document.querySelectorAll('.person').forEach(card=>{card.hidden=btn.dataset.filter!=='all'&&card.dataset.group!==btn.dataset.filter;});}));
+const roles=[
+ {name:'Житель Парадиза',side:'Остров Парадиз · гражданское население',intro:'Ты родился(ась) внутри стен. До недавнего времени мир за ними казался тебе населённым чудовищами, а теперь привычная жизнь рушится.',scene:'В твоём районе объявлена тревога: приближается отряд титанов. Семья рядом, но эвакуационные ворота уже переполнены.'},
+ {name:'Житель Марлии',side:'Марлия · зона интернирования Либерио',intro:'Ты элдиец, живущий в зоне интернирования. На руке — повязка, а будущее зависит от решений государства и военных.',scene:'После нападения на Либерио улицы охвачены паникой. Нужно найти близких и решить, кому можно доверять.'},
+ {name:'Кадет 104-го корпуса',side:'Парадиз · кадетский корпус',intro:'Ты проходишь подготовку вместе с будущими бойцами Разведкорпуса, Гарнизона и Военной полиции. Выпуск близко, но впереди — битва за Трост.',scene:'Колоссальный титан разрушил ворота. Тебя направляют на первую настоящую операцию, а связь с частью отряда потеряна.'},
+ {name:'Боец Разведкорпуса',side:'Парадиз · Разведкорпус',intro:'Ты покинул(а) безопасность стен ради экспедиций. Ты знаешь: за пределами стен цена ошибки почти всегда измеряется жизнями.',scene:'Во время вылазки отряд сталкивается с неизвестным разумным титаном. Командир ранен, а сигнальные ракеты почти закончились.'},
+ {name:'Солдат Гарнизона',side:'Парадиз · Гарнизон',intro:'Твоя задача — защищать стены и помогать жителям во время прорывов. Ты не искал(а) славы, но именно от таких людей зависит спасение городов.',scene:'Ворота повреждены, люди бегут к внутренней стене. У тебя есть несколько минут, чтобы организовать оборону и эвакуацию.'},
+ {name:'Кандидат в воины Марлии',side:'Марлия · программа воинов',intro:'С детства тебя учили, что служба Марлии принесёт семье привилегии. Ты мечтаешь унаследовать одного из Девяти титанов, но понимаешь цену этого дара.',scene:'Перед тобой испытание. Инструктор требует доказать преданность, а другой кандидат просит помочь ему скрыть травму.'},
+ {name:'Йегерист',side:'Парадиз · сторонник Эрена',intro:'Ты веришь, что Эрен способен обеспечить острову свободу. Старые власти пали, страна расколота, а любое сомнение может показаться предательством.',scene:'Тебе поручено охранять важного пленника. Внезапно появляется приказ, который противоречит твоей совести.'},
+ {name:'Солдат Марлии',side:'Марлия · армия',intro:'Ты служишь в армии Марлии и привык(ла) считать остров Парадиз угрозой. Но война постепенно показывает, что у противника тоже есть семьи и страхи.',scene:'Твоё подразделение получает приказ наступать. Разведка сообщает о гражданских в зоне боевых действий.'}
+];
+const chapters=[
+ {q:'Первое решение',copy:'Ситуация становится опаснее. Что ты сделаешь?',a:[['Сначала выведу из опасности тех, кто не может защитить себя',2],['Буду действовать по приказу и держаться подразделения',1],['Рискну и попробую решить проблему в одиночку',0],['Найду информацию и оценю, где настоящая угроза',3]]},
+ {q:'Цена доверия',copy:'Незнакомец предлагает помощь, но его история звучит подозрительно.',a:[['Проверю его слова, прежде чем принимать решение',3],['Дам шанс: возможно, он тоже пытается выжить',2],['Откажусь и продолжу путь один/одна',0],['Сообщу командиру или старшему по званию',1]]},
+ {q:'Приказ',copy:'Ты получаешь приказ, который может спасти многих, но подвергнет опасности твоих товарищей.',a:[['Попробую найти третий вариант, чтобы минимизировать потери',3],['Выполню приказ: промедление опасно для всех',1],['Откажусь бросать товарищей и останусь с ними',2],['Использую хаос, чтобы незаметно уйти',0]]},
+ {q:'Последний шанс',copy:'План рушится. До спасения — один шаг, но времени почти не осталось.',a:[['Прикрою отход остальных, даже если придётся остаться',2],['Сохраню силы и отступлю, чтобы предупредить остальных',3],['Брошусь напролом, пока есть возможность',0],['Соберу людей и буду действовать сообща',1]]}
+];
+const endings={
+ survivor:[
+  ['Ты выжил(а) и стал(а) тем, кто помогает другим','Ты пережил(а) самые тяжёлые дни. После войны ты посвятил(а) себя восстановлению поселений, помощи беженцам и поиску мирной жизни.'],
+  ['Ты выжил(а) и продолжил(а) службу','Тебе удалось вернуться из опасных операций. Ты остался(ась) в армии/гарнизоне, обучал(а) новобранцев и старался(ась) не допустить повторения прежних ошибок.'],
+  ['Ты выжил(а), но потерял(а) слишком многое','Ты спас(лась), однако цена оказалась высокой. Позже ты оставил(а) службу и уехал(а) подальше от фронта, чтобы начать тихую жизнь.'],
+  ['Ты выжил(а) благодаря осторожности','Ты научился(ась) замечать опасность раньше других. После конфликта ты стал(а) разведчиком, связным или исследователем — человеком, который предпочитает предотвращать беду.']
+ ],
+ death:[
+  ['Ты погиб(ла) во время прорыва','В суматохе боя ты оказался(ась) слишком близко к титанам. Твоё имя осталось в списке пропавших, а близкие так и не узнали всех обстоятельств.'],
+  ['Ты погиб(ла), выполняя приказ','Ты остался(ась) на позиции, чтобы выиграть время для остальных. Товарищи смогли отступить, но сам(а) ты не вернулся(ась).'],
+  ['Ты погиб(ла), спасая другого','В последний момент ты решил(а) помочь человеку, которого мог(ла) оставить. Этот выбор стоил тебе жизни, но позволил другому увидеть следующий день.'],
+  ['Ты пропал(а) без вести','После хаоса боя никто не смог точно сказать, что с тобой произошло. Для одних ты погиб(ла), для других — возможно, сумел(а) скрыться.']
+ ]
+};
+let role=null,chapter=0,score=0,choices=[];
+const qEl=document.getElementById('question'),aEl=document.getElementById('answers'),progress=document.getElementById('progress'),content=document.getElementById('quiz-content'),result=document.getElementById('result'),copyEl=document.getElementById('story-copy'),eyebrow=document.getElementById('story-eyebrow');
+function startStory(){role=roles[Math.floor(Math.random()*roles.length)];chapter=0;score=0;choices=[];result.style.display='none';content.style.display='block';eyebrow.textContent='Твоя роль определена';progress.style.width='0%';qEl.textContent=role.name;copyEl.innerHTML=`<span class="role-stamp">${role.side}</span><br>${role.intro}<br><br><b>Первая ситуация:</b> ${role.scene}`;aEl.innerHTML='';const b=document.createElement('button');b.className='btn primary';b.textContent='Начать историю';b.onclick=renderChapter;aEl.appendChild(b);}
+function renderChapter(){const c=chapters[chapter];eyebrow.textContent=`${role.name} · Эпизод ${chapter+1} из ${chapters.length}`;qEl.textContent=c.q;copyEl.textContent=c.copy;progress.style.width=`${chapter/chapters.length*100}%`;aEl.innerHTML='';c.a.forEach(([label,points])=>{const b=document.createElement('button');b.className='answer';b.textContent=label;b.onclick=()=>{score+=points;choices.push(label);chapter++;if(chapter<chapters.length)renderChapter();else finishStory();};aEl.appendChild(b);});}
+function finishStory(){progress.style.width='100%';content.style.display='none';const survived=score>=7;const list=survived?endings.survivor:endings.death;const ending=list[Math.min(3,Math.max(0,Math.floor(score/3)))];eyebrow.textContent='Итоги твоей истории';result.style.display='block';result.innerHTML=`<div class="role-stamp">${role.name} · ${role.side}</div><h3>${ending[0]}</h3><p>${ending[1]}</p><p><b>Твои решения:</b> ${choices.map((x,i)=>`${i+1}. ${x}`).join(' · ')}</p><p><strong>${survived?'Ты пережил(а) эту историю.':'Твоя история закончилась трагически.'}</strong> В мире «Атаки титанов» даже правильное решение не гарантирует спасения.</p><button class="btn primary" id="again">Получить новую судьбу</button>`;document.getElementById('again').onclick=startStory;}
+document.getElementById('start-story').addEventListener('click',startStory);
+</script>
+</body>
+</html>
